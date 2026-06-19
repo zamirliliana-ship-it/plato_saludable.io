@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Plato Saludable</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #5BA437;
+            --rojo: #C8553D;
+            --dorado: #E0A422;
+            --azul: #2F8FA8;
+            --tinta: #3a2f22;
+            --suave: #6b5d49;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--tinta);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 16px 46px;
+            background:
+                repeating-linear-gradient(92deg, rgba(90, 60, 20, .05) 0 1px, transparent 1px 9px),
+                repeating-linear-gradient(92deg, rgba(120, 90, 40, .04) 0 2px, transparent 2px 34px),
+                linear-gradient(155deg, #E9DCC4, #D2BF9C);
+        }
+
+        header {
+            text-align: center;
+            max-width: 640px;
+            margin-bottom: 20px;
+        }
+
+        header .eyebrow {
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 13px;
+            color: #4F7E2E;
+        }
+
+        header h1 {
+            font-family: 'Baloo 2', cursive;
+            font-weight: 800;
+            font-size: clamp(32px, 6vw, 48px);
+            line-height: 1.1;
+            margin: 4px 0 8px;
+            color: #3a2f22;
+        }
+
+        header p {
+            color: var(--suave);
+            font-size: 16px;
+        }
+
+        .escena {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        svg.mesa {
+            width: clamp(320px, 94vw, 560px);
+            height: auto;
+        }
+
+        .porcion {
+            cursor: pointer;
+            transition: transform .18s ease, opacity .18s ease;
+            transform-origin: 290px 230px;
+        }
+
+        .porcion:hover {
+            transform: scale(1.025);
+        }
+
+        .porcion.apagada {
+            opacity: .4;
+        }
+
+        .porcion:focus {
+            outline: none;
+        }
+
+        .porcion:focus-visible>path {
+            stroke: var(--tinta);
+            stroke-width: 5;
+        }
+
+        #vaso {
+            cursor: pointer;
+        }
+
+        #vaso:focus {
+            outline: none;
+        }
+
+        .panel {
+            background: #fff;
+            border-radius: 22px;
+            padding: 24px 26px 26px;
+            width: clamp(280px, 92vw, 440px);
+            box-shadow: 0 14px 34px rgba(58, 47, 34, .18);
+            border: 2px solid #f0e9da;
+            margin-top: 14px;
+        }
+
+        .panel .barra {
+            height: 8px;
+            border-radius: 8px;
+            background: var(--verde);
+            margin-bottom: 16px;
+            transition: background .2s;
+        }
+
+        .panel h2 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 26px;
+            margin-bottom: 2px;
+        }
+
+        .panel .proporcion {
+            color: var(--suave);
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            background: #F4F0E7;
+            border: 1.5px solid #e8e0d0;
+            color: var(--tinta);
+            font-weight: 600;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .pista {
+            margin-top: 18px;
+            font-size: 14px;
+            color: var(--suave);
+            line-height: 1.5;
+        }
+
+        .leyenda {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .leyenda span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: #5a4d3a;
+        }
+
+        .punto {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(.88);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .porcion {
+            animation: aparecer .5s ease backwards;
+        }
+
+        #carbohidratos {
+            animation-delay: .08s;
+        }
+
+        #proteinas {
+            animation-delay: .16s;
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .porcion {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p class="eyebrow">Actividad 5 · Alimentación sana</p>
+        <h1>Mi plato saludable</h1>
+        <p>Toca cada parte del plato para ver qué alimentos van en ella y en qué proporción.</p>
+    </header>
+
+    <div class="escena">
+        <svg class="mesa" viewBox="0 0 660 470" role="group" aria-label="Mesa servida con un plato saludable">
+
+            <defs>
+                <radialGradient id="gPlato" cx="40%" cy="34%" r="74%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="70%" stop-color="#f5f4f0" />
+                    <stop offset="100%" stop-color="#e1dfd4" />
+                </radialGradient>
+                <radialGradient id="gMantel" cx="48%" cy="42%" r="62%">
+                    <stop offset="0%" stop-color="#f0e7d4" />
+                    <stop offset="100%" stop-color="#ddcdaf" />
+                </radialGradient>
+                <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#9aa2ab" />
+                    <stop offset="40%" stop-color="#f3f5f8" />
+                    <stop offset="58%" stop-color="#d7dbe1" />
+                    <stop offset="100%" stop-color="#8a929b" />
+                </linearGradient>
+                <linearGradient id="gAgua" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9ed4e3" />
+                    <stop offset="100%" stop-color="#2F8FA8" />
+                </linearGradient>
+                <linearGradient id="gMeat" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#CC8B4D" />
+                    <stop offset="50%" stop-color="#A1612F" />
+                    <stop offset="100%" stop-color="#6A3818" />
+                </linearGradient>
+                <linearGradient id="gBowl" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ECB134" />
+                    <stop offset="100%" stop-color="#A96E0C" />
+                </linearGradient>
+                <linearGradient id="gPan" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E6AE5E" />
+                    <stop offset="100%" stop-color="#BC7E2C" />
+                </linearGradient>
+                <radialGradient id="gYema" cx="38%" cy="34%" r="68%">
+                    <stop offset="0%" stop-color="#FFDA6A" />
+                    <stop offset="100%" stop-color="#E48E16" />
+                </radialGradient>
+                <radialGradient id="gTomate" cx="36%" cy="32%" r="72%">
+                    <stop offset="0%" stop-color="#F06A52" />
+                    <stop offset="60%" stop-color="#D63B28" />
+                    <stop offset="100%" stop-color="#A82418" />
+                </radialGradient>
+                <radialGradient id="gManzana" cx="38%" cy="32%" r="74%">
+                    <stop offset="0%" stop-color="#E85546" />
+                    <stop offset="65%" stop-color="#C2342A" />
+                    <stop offset="100%" stop-color="#97211B" />
+                </radialGradient>
+                <radialGradient id="gBrocoliLuz" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#9ED36A" stop-opacity=".55" />
+                    <stop offset="100%" stop-color="#9ED36A" stop-opacity="0" />
+                </radialGradient>
+                <filter id="blur1" x="-80%" y="-80%" width="260%" height="260%">
+                    <feGaussianBlur stdDeviation="2.2" />
+                </filter>
+                <filter id="blur2" x="-80%" y="-80%" width="260%" height="260%">
+                    <feGaussianBlur stdDeviation="3.4" />
+                </filter>
+            </defs>
+
+            <!-- Sombra y mantel -->
+            <ellipse cx="290" cy="424" rx="184" ry="18" fill="#3a2a12" opacity=".16" filter="url(#blur2)" />
+            <circle cx="290" cy="230" r="188" fill="url(#gMantel)" />
+            <circle cx="290" cy="230" r="188" fill="none" stroke="#d1bf9d" stroke-width="2" />
+            <circle cx="290" cy="230" r="174" fill="none" stroke="#d6c6a4" stroke-width="1.5" stroke-dasharray="2 5"
+                opacity=".7" />
+
+            <!-- TENEDOR -->
+            <g transform="translate(60 232)" pointer-events="none">
+                <ellipse cx="2" cy="80" rx="9" ry="4" fill="#000" opacity=".14" filter="url(#blur1)" />
+                <rect x="-4" y="-16" width="8" height="92" rx="4" fill="url(#gMetal)" />
+                <path d="M-10 -52 Q-10 -22 0 -16 Q10 -22 10 -52 Z" fill="url(#gMetal)" />
+                <rect x="-10" y="-64" width="3" height="16" rx="1.5" fill="url(#gMetal)" />
+                <rect x="-4.5" y="-64" width="3" height="16" rx="1.5" fill="url(#gMetal)" />
+                <rect x="1" y="-64" width="3" height="16" rx="1.5" fill="url(#gMetal)" />
+                <rect x="6.5" y="-64" width="3" height="16" rx="1.5" fill="url(#gMetal)" />
+                <rect x="-1.5" y="-14" width="2" height="86" rx="1" fill="#ffffff" opacity=".45" />
+            </g>
+
+            <!-- CUCHILLO -->
+            <g transform="translate(488 232)" pointer-events="none">
+                <ellipse cx="2" cy="80" rx="9" ry="4" fill="#000" opacity=".14" filter="url(#blur1)" />
+                <rect x="-4" y="6" width="8" height="70" rx="4" fill="url(#gMetal)" />
+                <path d="M-5 6 L-5 -58 Q-5 -66 1 -64 Q8 -58 7 -36 L4 6 Z" fill="url(#gMetal)" />
+                <path d="M-2 -56 L-2 4" stroke="#ffffff" stroke-width="1.6" opacity=".5" />
+            </g>
+
+            <!-- VASO DE AGUA -->
+            <g id="vaso" transform="translate(588 244)" tabindex="0" role="button" aria-label="Agua">
+                <ellipse cx="0" cy="60" rx="16" ry="4.5" fill="#3a2a12" opacity=".16" filter="url(#blur1)" />
+                <path d="M-16 -46 H16 L13 50 H-13 Z" fill="#e7f3f6" opacity=".5" />
+                <path d="M-14.4 -16 H14.4 L12.2 48 H-12.2 Z" fill="url(#gAgua)" opacity=".88" />
+                <ellipse cx="0" cy="-16" rx="14.4" ry="3.4" fill="#c7e8f0" />
+                <!-- hielos -->
+                <rect x="-9" y="-12" width="9" height="9" rx="2" fill="#ffffff" opacity=".4"
+                    transform="rotate(-12 -4 -7)" />
+                <rect x="2" y="-7" width="8" height="8" rx="2" fill="#ffffff" opacity=".35"
+                    transform="rotate(16 6 -3)" />
+                <!-- gotas de condensación -->
+                <circle cx="-9" cy="20" r="1.6" fill="#ffffff" opacity=".5" />
+                <circle cx="8" cy="30" r="1.4" fill="#ffffff" opacity=".45" />
+                <circle cx="-6" cy="36" r="1.2" fill="#ffffff" opacity=".4" />
+                <!-- brillo -->
+                <path d="M-10 -38 L-8 44" stroke="#ffffff" stroke-width="3.4" opacity=".55" stroke-linecap="round" />
+                <path d="M9 -34 L7 30" stroke="#ffffff" stroke-width="1.6" opacity=".3" stroke-linecap="round" />
+                <!-- contorno -->
+                <path d="M-16 -46 L-13 50 H13 L16 -46" fill="none" stroke="#7fbac8" stroke-width="2.4"
+                    stroke-linejoin="round" />
+                <ellipse cx="0" cy="-46" rx="16" ry="4" fill="none" stroke="#7fbac8" stroke-width="2.4" />
+            </g>
+
+            <!-- PLATO -->
+            <circle cx="290" cy="230" r="160" fill="url(#gPlato)" stroke="#dddace" stroke-width="2" />
+            <circle cx="290" cy="230" r="150" fill="none" stroke="#000000" stroke-width="6" opacity=".05"
+                filter="url(#blur1)" />
+            <circle cx="290" cy="230" r="146" fill="none" stroke="#e3e0d5" stroke-width="3" />
+
+            <!-- VERDURAS Y FRUTAS -->
+            <g class="porcion" id="verduras" data-id="verduras" tabindex="0" role="button"
+                aria-label="Verduras y frutas">
+                <path d="M 290 230 L 290 90 A 140 140 0 0 1 290 370 Z" fill="#5BA437" stroke="#ffffff"
+                    stroke-width="4" />
+
+                <!-- Brócoli -->
+                <g transform="translate(360 232) scale(1.75)">
+                    <ellipse cx="0" cy="23" rx="21" ry="6" fill="#16330f" opacity=".24" filter="url(#blur1)" />
+                    <path d="M-4 6 Q-6 20 -2 24 L2 24 Q6 20 4 6 Z" fill="#AEC96A" />
+                    <path d="M-2 11 q-5 1 -7 5" stroke="#AEC96A" stroke-width="3" fill="none" stroke-linecap="round" />
+                    <path d="M2 13 q5 1 7 4" stroke="#AEC96A" stroke-width="3" fill="none" stroke-linecap="round" />
+                    <circle cx="-11" cy="-4" r="10" fill="#3C6A28" />
+                    <circle cx="11" cy="-4" r="10" fill="#3C6A28" />
+                    <circle cx="-2" cy="2" r="9" fill="#4A7A2E" />
+                    <circle cx="7" cy="2" r="8" fill="#4A7A2E" />
+                    <circle cx="0" cy="-12" r="11" fill="#588F35" />
+                    <circle cx="-7" cy="-9" r="8" fill="#5E9938" />
+                    <circle cx="7" cy="-9" r="8" fill="#5E9938" />
+                    <ellipse cx="-5" cy="-9" rx="11" ry="8" fill="url(#gBrocoliLuz)" />
+                    <g fill="#2C5520" opacity=".5">
+                        <circle cx="-12" cy="-5" r="1.5" />
+                        <circle cx="-3" cy="2" r="1.5" />
+                        <circle cx="8" cy="2" r="1.5" />
+                        <circle cx="11" cy="-5" r="1.5" />
+                        <circle cx="0" cy="-13" r="1.5" />
+                        <circle cx="-7" cy="-10" r="1.5" />
+                        <circle cx="6" cy="-10" r="1.5" />
+                        <circle cx="3" cy="-4" r="1.5" />
+                    </g>
+                    <g fill="#A8DB75" opacity=".75">
+                        <circle cx="-13" cy="-7" r="1.5" />
+                        <circle cx="-2" cy="-15" r="1.5" />
+                        <circle cx="-9" cy="-11" r="1.5" />
+                        <circle cx="4" cy="-12" r="1.5" />
+                    </g>
+                </g>
+
+                <!-- Tomate -->
+                <g transform="translate(367 162) scale(1.2)">
+                    <ellipse cx="0" cy="12" rx="12" ry="3.4" fill="#5a1a12" opacity=".24" filter="url(#blur1)" />
+                    <circle cx="0" cy="0" r="11.5" fill="url(#gTomate)" />
+                    <path d="M-6 -9 Q-4 0 -6 9" stroke="#9E261A" stroke-width="1.1" fill="none" opacity=".3" />
+                    <path d="M6 -9 Q4 0 6 9" stroke="#9E261A" stroke-width="1.1" fill="none" opacity=".3" />
+                    <ellipse cx="-4.5" cy="-5" rx="4" ry="2.6" fill="#ffffff" opacity=".6" />
+                    <circle cx="3" cy="-6" r="1.2" fill="#fff" opacity=".4" />
+                    <g fill="#4F8E35">
+                        <path d="M0 -11 l-4 -6 l5 3 Z" />
+                        <path d="M0 -11 l4 -6 l-5 3 Z" />
+                        <path d="M0 -11 l-6 -2 l4 4 Z" />
+                        <path d="M0 -11 l6 -2 l-4 4 Z" />
+                        <path d="M0 -11 l0 -6 l2 5 Z" />
+                    </g>
+                    <circle cx="0" cy="-11" r="2" fill="#3E7D2E" />
+                </g>
+
+                <!-- Manzana -->
+                <g transform="translate(367 298) scale(1.2)">
+                    <ellipse cx="0" cy="13" rx="11" ry="3.2" fill="#5a1a12" opacity=".22" filter="url(#blur1)" />
+                    <path
+                        d="M0 -6 C-2 -9 -6 -10 -8 -8 C-13 -3 -12 8 -7 12 C-4 14 -2 12 0 11 C2 12 4 14 7 12 C12 8 13 -3 8 -8 C6 -10 2 -9 0 -6 Z"
+                        fill="url(#gManzana)" />
+                    <path d="M-3 -7 Q0 -4 3 -7" stroke="#7d1a14" stroke-width="1.1" fill="none" opacity=".5" />
+                    <ellipse cx="-4" cy="1" rx="2.6" ry="4.6" fill="#fff" opacity=".4" />
+                    <path d="M0 -6 q0 -5 3 -8" stroke="#6b4a2f" stroke-width="2" fill="none" stroke-linecap="round" />
+                    <path d="M3 -13 q7 -4 9 1 q-6 4 -9 -1 Z" fill="#4F8E35" />
+                    <path d="M4 -12 q4 -1 7 0" stroke="#3a6b27" stroke-width="0.8" fill="none" />
+                </g>
+            </g>
+
+            <!-- CARBOHIDRATOS -->
+            <g class="porcion" id="carbohidratos" data-id="carbohidratos" tabindex="0" role="button"
+                aria-label="Carbohidratos">
+                <path d="M 290 230 L 290 370 A 140 140 0 0 1 150 230 Z" fill="#E0A422" stroke="#ffffff"
+                    stroke-width="4" />
+
+                <!-- Tazón de arroz con vapor -->
+                <g transform="translate(242 280) scale(1.5)">
+                    <ellipse cx="0" cy="21" rx="23" ry="6" fill="#000" opacity=".2" filter="url(#blur1)" />
+                    <path d="M-5 -16 q-3 -5 0 -9 q3 -4 0 -8" stroke="#ffffff" stroke-width="1.8" fill="none"
+                        opacity=".35" filter="url(#blur1)" />
+                    <path d="M6 -16 q-3 -5 0 -9 q3 -4 0 -8" stroke="#ffffff" stroke-width="1.8" fill="none"
+                        opacity=".28" filter="url(#blur1)" />
+                    <path d="M-18 3 Q0 -17 18 3 Z" fill="#FCFBF6" />
+                    <g fill="#E2DAC2">
+                        <ellipse cx="-9" cy="-1" rx="2.3" ry="1" transform="rotate(20 -9 -1)" />
+                        <ellipse cx="-2" cy="-6" rx="2.3" ry="1" transform="rotate(-20 -2 -6)" />
+                        <ellipse cx="4" cy="-7" rx="2.3" ry="1" transform="rotate(12 4 -7)" />
+                        <ellipse cx="9" cy="-1" rx="2.3" ry="1" transform="rotate(30 9 -1)" />
+                        <ellipse cx="0" cy="-2" rx="2.3" ry="1" transform="rotate(-8 0 -2)" />
+                        <ellipse cx="-5" cy="-9" rx="2.1" ry="1" transform="rotate(8 -5 -9)" />
+                    </g>
+                    <g fill="#ffffff">
+                        <ellipse cx="-3" cy="-4" rx="2.1" ry="1" />
+                        <ellipse cx="6" cy="-3" rx="2.1" ry="1" transform="rotate(20 6 -3)" />
+                    </g>
+                    <path d="M-20 3 H20 A20 14 0 0 1 -20 3 Z" fill="url(#gBowl)" />
+                    <ellipse cx="0" cy="3" rx="20" ry="3.4" fill="#F4D885" opacity=".5" />
+                    <path d="M-20 3 H20" stroke="#8f5f0e" stroke-width="2.5" />
+                    <path d="M-15 10 A15 8 0 0 0 15 10" fill="none" stroke="#7a4f0a" stroke-width="1.6" opacity=".5" />
+                    <ellipse cx="-10" cy="9" rx="2.4" ry="4.5" fill="#fff" opacity=".25" />
+                </g>
+
+                <!-- Pan -->
+                <g transform="translate(200 322) scale(1.1)">
+                    <ellipse cx="0" cy="12" rx="13" ry="3.2" fill="#000" opacity=".18" filter="url(#blur1)" />
+                    <path d="M-12 5 V-2 C-12 -13 12 -13 12 -2 V5 C12 8 -12 8 -12 5 Z" fill="url(#gPan)" />
+                    <path d="M-12 5 C-12 2 12 2 12 5" fill="none" stroke="#A9712F" stroke-width="1" opacity=".5" />
+                    <ellipse cx="-3" cy="-6" rx="6" ry="3" fill="#fff" opacity=".18" />
+                    <g fill="#B27B36" opacity=".5">
+                        <circle cx="-4" cy="-1" r="1" />
+                        <circle cx="3" cy="-3" r="1" />
+                        <circle cx="6" cy="0" r="1" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- PROTEÍNAS -->
+            <g class="porcion" id="proteinas" data-id="proteinas" tabindex="0" role="button" aria-label="Proteínas">
+                <path d="M 290 230 L 150 230 A 140 140 0 0 1 290 90 Z" fill="#C8553D" stroke="#ffffff"
+                    stroke-width="4" />
+
+                <!-- Muslo de pollo -->
+                <g transform="translate(248 178) scale(1.45)">
+                    <ellipse cx="2" cy="17" rx="17" ry="5" fill="#000" opacity=".24" filter="url(#blur1)" />
+                    <g transform="rotate(8)">
+                        <path d="M13 9 l11 9" stroke="#EDE3C9" stroke-width="5.5" stroke-linecap="round" />
+                        <circle cx="25" cy="20" r="5" fill="#F5ECD6" />
+                        <circle cx="21" cy="23" r="5" fill="#F5ECD6" />
+                        <ellipse cx="24" cy="19" rx="2" ry="1.4" fill="#fff" opacity=".6" />
+                        <path d="M-16 -8 C-21 7 -7 18 6 13 C18 8 17 -12 3 -17 C-6 -20 -13 -17 -16 -8 Z"
+                            fill="url(#gMeat)" />
+                        <ellipse cx="-8" cy="2" rx="3" ry="2" fill="#4a2614" opacity=".4" />
+                        <ellipse cx="2" cy="6" rx="2.4" ry="1.6" fill="#4a2614" opacity=".35" />
+                        <ellipse cx="-2" cy="-6" rx="2.6" ry="1.8" fill="#4a2614" opacity=".3" />
+                        <ellipse cx="-7" cy="-8" rx="6" ry="3.4" fill="#E7BC92" opacity=".55" />
+                        <path d="M-15 -7 C-19 5 -8 16 5 12" fill="none" stroke="#3f2415" stroke-width="1.6"
+                            opacity=".4" />
+                    </g>
+                </g>
+
+                <!-- Huevo frito -->
+                <g transform="translate(202 140) scale(1.1)">
+                    <ellipse cx="0" cy="8" rx="15" ry="4" fill="#000" opacity=".16" filter="url(#blur1)" />
+                    <path d="M-15 0 C-17 -9 -8 -13 -1 -11 C3 -15 13 -13 14 -3 C16 6 8 12 0 11 C-9 12 -14 8 -15 0 Z"
+                        fill="#FFFEF8" />
+                    <path d="M-15 0 C-17 -9 -8 -13 -1 -11 C3 -15 13 -13 14 -3 C16 6 8 12 0 11 C-9 12 -14 8 -15 0 Z"
+                        fill="none" stroke="#EFE9D6" stroke-width="1" />
+                    <ellipse cx="-7" cy="-4" rx="5" ry="3" fill="#fff" opacity=".7" />
+                    <circle cx="1" cy="0" r="6.5" fill="url(#gYema)" />
+                    <ellipse cx="-1.5" cy="-2.5" rx="2.2" ry="1.5" fill="#fff" opacity=".6" />
+                </g>
+            </g>
+
+            <!-- Brillo de cerámica -->
+            <ellipse cx="240" cy="155" rx="120" ry="64" fill="#ffffff" opacity=".10" pointer-events="none"
+                transform="rotate(-18 240 155)" />
+        </svg>
+
+        <div class="panel" id="panel" aria-live="polite">
+            <div class="barra" id="barra"></div>
+            <h2 id="titulo">¡Empecemos!</h2>
+            <p class="proporcion" id="proporcion">Elige una parte del plato</p>
+            <div class="chips" id="chips"></div>
+            <p class="pista" id="pista">El plato saludable se divide en mitades: la mitad son verduras y frutas, y la
+                otra mitad se reparte entre proteínas y carbohidratos.</p>
+        </div>
+
+        <div class="leyenda">
+            <span><i class="punto" style="background:var(--verde)"></i>Verduras y frutas</span>
+            <span><i class="punto" style="background:var(--rojo)"></i>Proteínas</span>
+            <span><i class="punto" style="background:var(--dorado)"></i>Carbohidratos</span>
+            <span><i class="punto" style="background:var(--azul)"></i>Agua</span>
+        </div>
+    </div>
+
+    <script>
+        const DATOS = {
+            verduras: {
+                nombre: "Verduras y frutas", color: "var(--verde)", proporcion: "La mitad del plato (50%)",
+                alimentos: ["Brócoli", "Lechuga", "Tomate", "Zanahoria", "Espinaca", "Manzana", "Banano", "Naranja"],
+                pista: "Son la base del plato: aportan vitaminas, minerales y fibra que fortalecen las defensas."
+            },
+            carbohidratos: {
+                nombre: "Carbohidratos", color: "var(--dorado)", proporcion: "Un cuarto del plato (25%)",
+                alimentos: ["Arroz integral", "Papa", "Yuca", "Avena", "Pan integral"],
+                pista: "Dan la energía para el día. Es mejor elegir las versiones integrales."
+            },
+            proteinas: {
+                nombre: "Proteínas", color: "var(--rojo)", proporcion: "Un cuarto del plato (25%)",
+                alimentos: ["Pollo", "Pescado", "Huevos", "Lentejas", "Frijoles", "Carne magra"],
+                pista: "Ayudan al crecimiento y a reparar el cuerpo. Prefiere las carnes magras."
+            },
+            agua: {
+                nombre: "Agua", color: "var(--azul)", proporcion: "Acompaña todas las comidas",
+                alimentos: ["Agua natural", "Sin azúcar", "Antes de tener sed"],
+                pista: "Se recomienda tomar entre 1,5 y 2 litros al día. Hidrata y transporta los nutrientes."
+            }
+        };
+        const elBarra = document.getElementById("barra"), elTitulo = document.getElementById("titulo"),
+            elProporcion = document.getElementById("proporcion"), elChips = document.getElementById("chips"),
+            elPista = document.getElementById("pista");
+        function mostrar(id) {
+            const d = DATOS[id];
+            elBarra.style.background = d.color; elTitulo.textContent = d.nombre;
+            elProporcion.textContent = d.proporcion; elPista.textContent = d.pista;
+            elChips.innerHTML = "";
+            d.alimentos.forEach(function (a) { const c = document.createElement("span"); c.className = "chip"; c.textContent = a; elChips.appendChild(c); });
+            document.querySelectorAll(".porcion").forEach(function (g) { g.classList.toggle("apagada", id !== "agua" && g.dataset.id !== id); });
+        }
+        document.querySelectorAll(".porcion").forEach(function (g) {
+            g.addEventListener("click", function () { mostrar(g.dataset.id); });
+            g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mostrar(g.dataset.id); } });
+        });
+        const vaso = document.getElementById("vaso");
+        vaso.addEventListener("click", function () { mostrar("agua"); });
+        vaso.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mostrar("agua"); } });
+    </script>
+
+</body>
+
+</html>
